@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management - CRUD App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-users"></i> User Management</h1>
+                <p>Create, Read, Update, and Delete user records</p>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Add User Card -->
+            <div class="card add-user-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-user-plus"></i> Add New User</h2>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label for="name"><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="name" placeholder="Enter full name" class="input-field">
+                    </div>
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                        <input type="email" id="email" placeholder="Enter email address" class="input-field">
+                    </div>
+                    <button onclick="addUser()" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Add User
+                    </button>
+                </div>
+            </div>
+
+            <!-- Users List Card -->
+            <div class="card users-list-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-list"></i> User List</h2>
+                    <span class="user-count" id="userCount">0 users</span>
+                </div>
+                <div class="card-body">
+                    <div id="userList" class="users-container">
+                        <div class="loading">
+                            <i class="fas fa-spinner fa-spin"></i> Loading users...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- AI Chatbot Widget -->
+    <div id="chat-widget" class="chat-widget">
+        <div class="chat-header" onclick="toggleChat()">
+            <h3><i class="fas fa-robot"></i> DB Assistant</h3>
+            <i class="fas fa-chevron-up" id="chat-toggle-icon"></i>
+        </div>
+        <div class="chat-body" id="chat-body">
+            <div id="chat-messages" class="chat-messages">
+                <div class="message ai-message">
+                    Hi! I'm your TinyLlama-powered DB assistant. Ask me anything about the users!
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Ask a question..." onkeypress="handleChatKeyPress(event)">
+                <button onclick="sendChatMessage()" class="btn-send"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
